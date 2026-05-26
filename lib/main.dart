@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';         // TAMBAH INI
+import 'providers/photo_provider.dart';          // TAMBAH INI
 import 'models/post_model.dart';
 import 'services/post_service.dart';
 import 'pages/photo_page.dart';
@@ -12,10 +14,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Pertemuan 8 - Consume API',
-      home: PostPage(),
+    return MultiProvider(                         // GANTI: const MaterialApp → MultiProvider
+      providers: [
+        ChangeNotifierProvider(create: (_) => PhotoProvider()),  // TAMBAH INI
+      ],
+      child: const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Pertemuan 8 Consume API',
+        home: PostPage(),
+      ),
     );
   }
 }
@@ -97,7 +104,6 @@ class _PostPageState extends State<PostPage> {
         },
       ),
 
-      // NAVIGASI BAWAH (tanpa tombol Postingan)
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 0,
         items: const [
@@ -111,7 +117,6 @@ class _PostPageState extends State<PostPage> {
           ),
         ],
         onTap: (index) {
-          // HOME
           if (index == 0) {
             Navigator.push(
               context,
@@ -119,9 +124,7 @@ class _PostPageState extends State<PostPage> {
                 builder: (_) => const MyApp(),
               ),
             );
-          }
-          // FOTO
-          else if (index == 1) {
+          } else if (index == 1) {
             Navigator.push(
               context,
               MaterialPageRoute(
